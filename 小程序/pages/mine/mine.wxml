@@ -1,0 +1,45 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <text class="header-title">我的</text>
+  </view>
+</view>
+<view class="mine-main">
+  <view class="mine-avatar-box">
+    <image class="mine-avatar" src="{{user.image ? ('http://localhost:9000' + user.image) : '/logo.png'}}" mode="aspectFill" />
+    <view class="mine-title">{{user.name || '东软颐养中心'}}</view>
+  </view>
+  <view class="mine-func-row">
+    <view class="mine-func-card mine-func-blue" bindtap="toRecord">
+      <text class="mine-func-icon">📋</text>
+      <text class="mine-func-label">护理记录</text>
+    </view>
+    <view class="mine-func-card mine-func-yellow" bindtap="toOut">
+      <text class="mine-func-icon">🚶‍♂️</text>
+      <text class="mine-func-label">外出记录</text>
+    </view>
+    <view class="mine-func-card mine-func-pink" bindtap="toCheckout">
+      <text class="mine-func-icon">🏠</text>
+      <text class="mine-func-label">退住记录</text>
+    </view>
+  </view>
+  <view class="mine-list mine-list-short" style="margin-top: 60rpx;">
+    <view class="mine-list-item" bindtap="toInfo">
+      <text class="mine-list-icon">👤</text> 个人信息
+    </view>
+    <view class="mine-list-item">
+      <text class="mine-list-icon">💬</text> 颐养中心在线客服
+    </view>
+    <view class="mine-list-item" bindtap="toProject">
+      <text class="mine-list-icon">📝</text> 护理项目
+    </view>
+    <view class="mine-list-item mine-logout" bindtap="toLogout">
+      <text class="mine-list-icon">🔪</text> 退出登录
+    </view>
+  </view>
+</view>
+<t-tab-bar value="{{value}}" fixed bindchange="onTabChange">
+  <t-tab-bar-item value="home" icon="home">首页</t-tab-bar-item>
+  <t-tab-bar-item value="meal" icon="/image/shanshi.png" bindtap="navigateToMeal">膳食</t-tab-bar-item>
+  <t-tab-bar-item value="report" icon="edit">报批</t-tab-bar-item>
+  <t-tab-bar-item value="mine" icon="user">我的</t-tab-bar-item>
+</t-tab-bar> 

@@ -1,0 +1,79 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <text class="header-title">外出记录</text>
+    <view class="header-capsule"></view>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<view class="out-page">
+  <view class="out-header">
+    <t-icon name="chevron-left" class="back-btn" bindtap="onBack" />
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="out-date-picker out-date-large">{{date || '全部日期'}}</view>
+    </picker>
+    <t-button class="out-reset-btn" size="small" bindtap="onReset">重置</t-button>
+  </view>
+  <block wx:if="{{records.length > 0}}">
+    <view class="out-list">
+      <block wx:for="{{records}}" wx:key="id">
+        <view class="out-card color{{index % 5}}" catchtap="onCardTap" data-idx="{{index}}">
+          <view class="out-row">
+            <t-icon name="time" size="32rpx" style="color:#faad14;margin-right:10rpx;" />
+            <text class="out-label">外出时间：</text>{{item.outTime}}
+          </view>
+          <view class="out-row">
+            <t-icon name="edit" size="32rpx" style="color:#faad14;margin-right:10rpx;" />
+            <text class="out-label">外出事由：</text>{{item.outReason}}
+          </view>
+          <view class="out-card-row">
+            <text class="out-card-label">状态：</text>
+            <text class="status-text" style="color:{{item.status === 1 ? '#4caf50' : (item.status === 2 ? '#ff5252' : '#999')}}">{{item.statusText}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="out-empty-warning">
+      <t-icon name="error-circle-filled" size="48rpx" style="color:#faad14;margin-bottom:12rpx;" />
+      <text class="out-empty-text">暂无外出记录</text>
+    </view>
+  </block>
+  <view wx:if="{{showDetail}}" class="out-detail-mask">
+    <view class="out-detail-modal">
+      <view class="out-detail-title">外出记录详情</view>
+      <view class="out-detail-row"><t-icon name="time" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">外出时间：</text>{{detail.outTime}}</view>
+      <view class="out-detail-row"><t-icon name="edit" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">外出事由：</text>{{detail.outReason}}</view>
+      <view class="out-detail-row"><t-icon name="calendar" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">预计回院：</text>{{detail.planTime}}</view>
+      <view class="out-detail-row"><t-icon name="user" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">陪同人：</text>{{detail.people}}</view>
+      <view class="out-detail-row"><t-icon name="usergroup" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">与老人关系：</text>{{detail.relationship}}</view>
+      <view class="out-detail-row">
+        <t-icon name="call-1" size="32rpx" style="color:#faad14;margin-right:10rpx;" />
+        <text class="out-label">联系电话：</text>{{detail.tel}}
+      </view>
+      <view class="out-detail-row">
+        <t-icon name="check-circle" size="32rpx" style="color:#faad14;margin-right:10rpx;" />
+        <text class="out-label">审批状态：</text>
+        <text class="status-text" style="color:{{detail.status === 1 ? '#4caf50' : (detail.status === 2 ? '#ff5252' : '#999')}}">{{detail.statusText}}</text>
+      </view>
+      <view class="out-detail-row"><t-icon name="info-circle" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">审批原因：</text>{{detail.checkReason || '-'}}</view>
+      <view class="out-detail-row"><t-icon name="calendar" size="32rpx" style="color:#faad14;margin-right:10rpx;" /><text class="out-label">审批时间：</text>{{detail.checkTime || '-'}}</view>
+      <view wx:if="{{detail.status === 1 && !detail.inTime}}" class="out-detail-row">
+        <t-icon name="calendar" size="32rpx" style="color:#faad14;margin-right:10rpx;" />
+        <text class="out-label">实际回院：</text>
+        <picker mode="datetime" value="{{detail.tempInTime}}" bindchange="onInTimePickerChange">
+          <view class="out-detail-picker">{{detail.tempInTime ? detail.tempInTime : '请选择时间'}}</view>
+        </picker>
+        <t-button class="out-detail-save" size="small" bindtap="onSaveInTime">保存</t-button>
+      </view>
+      <view wx:elif="{{detail.inTime}}" class="out-detail-row">
+        <t-icon name="calendar" size="32rpx" style="color:#faad14;margin-right:10rpx;" />
+        <text class="out-label">实际回院：</text>{{detail.inTime}}
+      </view>
+      <view class="out-detail-btn-row">
+        <t-button class="out-detail-close" bindtap="onCloseDetail">关闭</t-button>
+        <t-button wx:if="{{detail.status === 0}}" class="out-detail-cancel" theme="danger" bindtap="onCancelRecord">撤销</t-button>
+      </view>
+    </view>
+  </view>
+</view> 

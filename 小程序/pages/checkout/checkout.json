@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "退住记录",
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-button": "/miniprogram_npm/tdesign-miniprogram/button/button"
+  }
+} 

@@ -1,0 +1,109 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <t-icon name="chevron-left" class="back-btn" bindtap="onBack" />
+    <text class="header-title">报批申请</text>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<scroll-view class="request-scroll" scroll-y>
+  <view class="request-switch-row">
+    <button class="switch-btn {{type==='out' ? 'switch-btn-active' : ''}}" style="width:180rpx;" bindtap="onSwitchType" data-type="out">外出申请</button>
+    <button class="switch-btn {{type==='checkout' ? 'switch-btn-active' : ''}}" style="width:180rpx;" bindtap="onSwitchType" data-type="checkout">退住申请</button>
+  </view>
+  <form bindsubmit="onSubmit">
+    <view wx:if="{{type==='out'}}">
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="edit" class="form-icon" />
+          <text class="form-label-block">外出事由</text>
+        </view>
+        <t-textarea class="form-textarea-wide" value="{{form.outReason}}" placeholder="请输入外出事由" name="outReason" data-name="outReason" maxlength="100" bindchange="onInput" />
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="time" class="form-icon" />
+          <text class="form-label-block">外出时间</text>
+        </view>
+        <view class="form-input-wide" style="background:#fff;" bindtap="onOutTimeTap">
+          {{form.outTime || '请选择外出时间'}}
+        </view>
+        <t-date-time-picker visible="{{showOutTimePicker}}" value="{{form.outTime}}" mode="second" format="YYYY-MM-DD HH:mm:ss" bindchange="onOutTimeChange" bindcancel="onPickerCancel" />
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="calendar" class="form-icon" />
+          <text class="form-label-block">预计回院</text>
+        </view>
+        <view class="form-input-wide" style="background:#fff;" bindtap="onPlanTimeTap">
+          {{form.planTime || '请选择预计回院时间'}}
+        </view>
+        <t-date-time-picker visible="{{showPlanTimePicker}}" value="{{form.planTime}}" mode="second" format="YYYY-MM-DD HH:mm:ss" bindchange="onPlanTimeChange" bindcancel="onPickerCancel" />
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="user" class="form-icon" />
+          <text class="form-label-block">陪同人</text>
+        </view>
+        <t-input class="form-input-wide" value="{{form.people}}" placeholder="请输入陪同人" name="people" data-name="people" bindchange="onInput" />
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="usergroup" class="form-icon" />
+          <text class="form-label-block">与老人关系</text>
+        </view>
+        <t-input class="form-input-wide" value="{{form.relationship}}" placeholder="请输入与老人关系" name="relationship" data-name="relationship" bindchange="onInput" />
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="call-1" class="form-icon" />
+          <text class="form-label-block">联系电话</text>
+        </view>
+        <t-input class="form-input-wide" value="{{form.tel}}" placeholder="请输入联系电话" name="tel" data-name="tel" bindchange="onInput" />
+      </view>
+    </view>
+    <view wx:elif="{{type==='checkout'}}">
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="list" class="form-icon" />
+          <text class="form-label-block">退住类型</text>
+        </view>
+        <radio-group value="{{form.checkoutType}}" bindchange="onCheckoutTypeChange" style="width:100%;display:flex;flex-direction:row;gap:24rpx;margin:16rpx 0 0 0;">
+          <label style="flex:1;display:flex;align-items:center;justify-content:center;background:#fff8e1;border-radius:24rpx;padding:16rpx 0;box-shadow:0 2rpx 8rpx #ffe0b2;">
+            <radio value="0" style="transform:scale(0.8);margin-right:12rpx;" checked="{{form.checkoutType==='0'}}"/>正常退住
+          </label>
+          <label style="flex:1;display:flex;align-items:center;justify-content:center;background:#fff8e1;border-radius:24rpx;padding:16rpx 0;box-shadow:0 2rpx 8rpx #ffe0b2;">
+            <radio value="1" style="transform:scale(0.8);margin-right:12rpx;" checked="{{form.checkoutType==='1'}}"/>死亡退住
+          </label>
+          <label style="flex:1;display:flex;align-items:center;justify-content:center;background:#fff8e1;border-radius:24rpx;padding:16rpx 0;box-shadow:0 2rpx 8rpx #ffe0b2;">
+            <radio value="2" style="transform:scale(0.8);margin-right:12rpx;" checked="{{form.checkoutType==='2'}}"/>保留床位退住
+          </label>
+        </radio-group>
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="edit" class="form-icon" />
+          <text class="form-label-block">退住原因</text>
+        </view>
+        <t-textarea class="form-textarea-wide" value="{{form.checkoutReason}}" placeholder="请输入退住原因" name="checkoutReason" data-name="checkoutReason" maxlength="100" bindchange="onInput" />
+      </view>
+      <view class="form-row-block">
+        <view class="form-label-row">
+          <t-icon name="time" class="form-icon" />
+          <text class="form-label-block">退住时间</text>
+        </view>
+        <view class="form-input-wide" style="background:#fff;" bindtap="onCheckoutTimeTap">
+          {{form.checkoutTime || '请选择退住时间'}}
+        </view>
+        <t-date-time-picker visible="{{showCheckoutTimePicker}}" value="{{form.checkoutTime}}" mode="second" format="YYYY-MM-DD HH:mm:ss" bindchange="onCheckoutTimeChange" bindcancel="onPickerCancel" />
+      </view>
+    </view>
+    <button class="submit-btn" formType="submit">提交</button>
+  </form>
+</scroll-view>
+<view style="height: 120rpx;"></view>
+<t-tab-bar value="{{value}}" fixed bindchange="onTabChange">
+  <t-tab-bar-item value="home" icon="home">首页</t-tab-bar-item>
+  <t-tab-bar-item value="meal" icon="/image/shanshi.png" bindtap="navigateToMeal">膳食</t-tab-bar-item>
+  <t-tab-bar-item value="report" icon="edit">报批</t-tab-bar-item>
+  <t-tab-bar-item value="mine" icon="user">我的</t-tab-bar-item>
+</t-tab-bar>

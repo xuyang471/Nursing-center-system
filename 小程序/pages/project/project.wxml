@@ -1,0 +1,73 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <text class="header-title">护理项目</text>
+    <view class="header-capsule"></view>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<view class="project-page">
+  <view class="project-header">
+    <t-icon name="chevron-left" class="back-btn" bindtap="onBack" />
+    <input class="project-search" placeholder="搜索护理项目" value="{{search}}" bindinput="onSearchInput" />
+  </view>
+  <block wx:if="{{!customer || !customer.levelId}}">
+    <view class="no-level-tip">
+      当前暂无护理级别。请联系管理员设置护理级别并购买护理项目。
+    </view>
+  </block>
+  <block wx:else>
+    <view class="project-card-list">
+      <block wx:for="{{filteredProjects}}" wx:key="id">
+        <view class="project-card color{{item.colorIndex}}" catchtap="onCardTap" data-id="{{item.projectId}}">
+          <view class="project-row">
+            <text class="project-name">{{item.projectName}}</text>
+            <text class="project-money">{{item.money !== undefined ? item.money : (item.price !== undefined ? item.price : '--')}}元/次</text>
+          </view>
+          <view class="project-row project-meta">
+            <text>剩余次数：<text class="project-highlight">{{item.remaining}}</text></text>
+            <text style="margin-left: 24rpx;">到期时间：<text class="project-highlight">{{item.deadline}}</text></text>
+          </view>
+
+          <view class="project-row project-cycle">
+            <text class="cycle-nowrap">
+              <text class="project-highlight">{{item.cycle !== undefined ? item.cycle : (item.period !== undefined ? item.period : '--')}}</text>天为一周期，周期内执行
+              <text class="project-highlight">{{item.num !== undefined ? item.num : (item.times !== undefined ? item.times : '--')}}</text>次
+            </text>
+          </view>
+                    <view class="project-row project-actions">
+            <view style="flex:1"></view>
+            <button class="renew-btn" catchtap="onRenew" data-id="{{item.projectId}}">续费</button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>
+<view wx:if="{{showRenewModal}}" class="renew-modal-mask">
+  <view class="renew-modal">
+    <view class="renew-title">护理项目续费</view>
+    <view class="renew-row"><text>项目名称：</text><text class="renew-value">{{renewInfo.projectName}}</text></view>
+    <view class="renew-row"><text>单价：</text><text class="renew-value">{{renewInfo.money}} 元/次</text></view>
+    <view class="renew-row"><text>剩余次数：</text><text class="renew-value">{{renewInfo.remaining}}</text></view>
+    <view class="renew-row"><text>周期内护理频次：</text><text class="renew-value">{{renewInfo.num}} 次</text></view>
+    <view class="renew-row">
+      <text>续费套数：</text>
+      <t-stepper class="renew-stepper" min="1" value="{{renewInfo.addQuantity}}" theme="filled" integer bind:change="onRenewQuantityChange" />
+      <text class="renew-input-tip">套</text>
+    </view>
+    <view class="renew-row">
+      <text>到期时间：</text>
+      <picker mode="date" value="{{renewInfo.deadline}}" bindchange="onRenewDeadlinePick">
+        <view class="renew-input renew-picker">{{renewInfo.deadline || '请选择日期'}}</view>
+      </picker>
+    </view>
+    <view class="renew-row renew-total-row">
+      <text>总价：</text>
+      <text class="renew-total">￥{{renewInfo.totalPrice}}</text>
+    </view>
+    <view class="renew-actions">
+      <button class="renew-cancel" bindtap="onRenewCancel">取消</button>
+      <button class="renew-confirm" bindtap="onRenewConfirm">确定续费</button>
+    </view>
+  </view>
+</view> 

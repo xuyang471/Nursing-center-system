@@ -1,0 +1,89 @@
+<!-- 首页 - 渐变头部美化版 -->
+<view class="header-gradient">
+  <view class="header-bar">
+    <image src="/logo.png" class="header-logo" mode="aspectFit" />
+    <text class="header-title">东软颐养中心</text>
+    <view class="header-capsule"></view>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<scroll-view class="scrollarea" scroll-y>
+  <view class="main-card">
+    <!-- 轮播图，五张图片，圆角 -->
+    <swiper class="main-swiper-beauty" indicator-dots autoplay circular>
+      <swiper-item><image src="/image/func1.png" class="swiper-img-beauty" mode="aspectFill" /></swiper-item>
+      <swiper-item><image src="/image/func2.png" class="swiper-img-beauty" mode="aspectFill" /></swiper-item>
+      <swiper-item><image src="/image/func3.png" class="swiper-img-beauty" mode="aspectFill" /></swiper-item>
+      <swiper-item><image src="/image/func4.png" class="swiper-img-beauty" mode="aspectFill" /></swiper-item>
+      <swiper-item><image src="/image/func5.png" class="swiper-img-beauty" mode="aspectFill" /></swiper-item>
+    </swiper>
+    <!-- 插画图片功能区（无文字） -->
+    <view class="func-img-wrap">
+      <view class="func-img-row">
+        <view class="func-img-card" bindtap="onFunc1">
+          <image class="func-img" src="/image/hulixiangmu.png" mode="aspectFill" />
+        </view>
+        <view class="func-img-card" bindtap="onFunc2">
+          <image class="func-img" src="/image/hulijilu.png" mode="aspectFill" />
+        </view>
+      </view>
+      <view class="func-img-row">
+        <view class="func-img-card" bindtap="onFunc4">
+          <image class="func-img" src="/image/waichujilu.png" mode="aspectFill" />
+        </view>
+        <view class="func-img-card" bindtap="onFunc3">
+          <image class="func-img" src="/image/tuizhujilu.png" mode="aspectFill" />
+        </view>
+      </view>
+    </view>
+    <!-- 分界线和今日膳食标题 -->
+    <view class="section-divider">
+      <view class="divider-line"></view>
+      <text class="divider-title">今日膳食</text>
+      <view class="divider-line"></view>
+    </view>
+    <!-- 彩色膳食卡片区 -->
+    <view class="meal-card-list">
+      <view class="meal-mealcard meal-breakfast">
+        <view class="meal-title">早餐</view>
+        <block wx:for="{{mealMap.breakfast}}" wx:key="calendarId">
+          <view class="meal-name">{{item.mealName}}</view>
+        <view class="meal-info-row">
+            <view class="meal-info">备注：{{item.info}}</view>
+            <view class="meal-price">{{item.price}}元</view>
+        </view>
+        </block>
+        <view wx:if="{{!mealMap.breakfast.length}}">-</view>
+      </view>
+      <view class="meal-mealcard meal-lunch">
+        <view class="meal-title">午餐</view>
+        <block wx:for="{{mealMap.lunch}}" wx:key="calendarId">
+          <view class="meal-name">{{item.mealName}}</view>
+        <view class="meal-info-row">
+            <view class="meal-info">备注：{{item.info}}</view>
+            <view class="meal-price">{{item.price}}元</view>
+        </view>
+        </block>
+        <view wx:if="{{!mealMap.lunch.length}}">-</view>
+      </view>
+      <view class="meal-mealcard meal-dinner">
+        <view class="meal-title">晚餐</view>
+        <block wx:for="{{mealMap.dinner}}" wx:key="calendarId">
+          <view class="meal-name">{{item.mealName}}</view>
+        <view class="meal-info-row">
+            <view class="meal-info">备注：{{item.info}}</view>
+            <view class="meal-price">{{item.price}}元</view>
+        </view>
+        </block>
+        <view wx:if="{{!mealMap.dinner.length}}">-</view>
+      </view>
+    </view>
+    <view style="height:140rpx;"></view>
+  </view>
+</scroll-view>
+<t-tab-bar value="{{value}}" fixed bindchange="onTabChange">
+  <t-tab-bar-item value="home" icon="home">首页</t-tab-bar-item>
+  <t-tab-bar-item value="meal" icon="/image/shanshi.png" bindtap="navigateToMeal">膳食</t-tab-bar-item>
+  <t-tab-bar-item value="report" icon="edit">报批</t-tab-bar-item>
+  <t-tab-bar-item value="mine" icon="user">我的</t-tab-bar-item>
+</t-tab-bar>

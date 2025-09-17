@@ -1,0 +1,10 @@
+<view class="login-container">
+  <image src="/logo.png" class="logo" mode="aspectFit" />
+  <view class="desc">欢迎来到东软颐养中心</view>
+  <view class="form-area">
+    <t-input class="input" placeholder="请输入手机号" type="number" maxlength="11" prefix-icon="mobile" border clearable bindchange="onTelInput" />
+    <t-input class="input" placeholder="请输入密码" type="password" prefix-icon="lock-on" border clearable bindchange="onPwdInput" />
+    <t-button class="login-btn" block size="large" theme="primary" bindtap="onLogin">登录</t-button>
+  </view>
+  <view class="copyright">© 2025 东软颐养中心 保留所有权利</view>
+</view> 

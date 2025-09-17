@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "护理项目",
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-stepper": "/miniprogram_npm/tdesign-miniprogram/stepper/stepper"
+  }
+}

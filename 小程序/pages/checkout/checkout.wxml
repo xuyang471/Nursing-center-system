@@ -1,0 +1,65 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <text class="header-title">退住记录</text>
+    <view class="header-capsule"></view>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<view class="checkout-page">
+  <view class="checkout-header">
+    <t-icon name="chevron-left" class="back-btn" bindtap="onBack" />
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="checkout-date-picker checkout-date-large">{{date || '全部日期'}}</view>
+    </picker>
+    <t-button class="checkout-reset-btn" size="small" bindtap="onReset">重置</t-button>
+  </view>
+  <block wx:if="{{records.length > 0}}">
+    <view class="checkout-list">
+      <block wx:for="{{records}}" wx:key="id">
+        <view class="checkout-card color{{index % 5}}" catchtap="onCardTap" data-idx="{{index}}">
+          <view class="checkout-row">
+            <t-icon name="time" size="32rpx" style="color:#4caf50;margin-right:10rpx;" />
+            <text class="checkout-label">退住时间：</text>{{item.checkoutTime}}
+          </view>
+          <view class="checkout-row">
+            <t-icon name="list" size="32rpx" style="color:#4caf50;margin-right:10rpx;" />
+            <text class="checkout-label">退住类型：</text>{{item.checkoutTypeText}}
+          </view>
+          <view class="checkout-row">
+            <t-icon name="edit" size="32rpx" style="color:#4caf50;margin-right:10rpx;" />
+            <text class="checkout-label">退住原因：</text>{{item.checkoutReason}}
+          </view>
+          <view class="checkout-card-row">
+            <text class="checkout-card-label">状态：</text>
+            <text class="status-text" style="color:{{item.status === 1 ? '#4caf50' : (item.status === 2 ? '#ff5252' : '#999')}}">{{item.statusText}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="checkout-empty-warning">
+      <t-icon name="error-circle-filled" size="48rpx" style="color:#faad14;margin-bottom:12rpx;" />
+      <text class="checkout-empty-text">暂无退住记录</text>
+    </view>
+  </block>
+  <view wx:if="{{showDetail}}" class="checkout-detail-mask">
+    <view class="checkout-detail-modal">
+      <view class="checkout-detail-title">退住记录详情</view>
+      <view class="checkout-detail-row"><t-icon name="time" size="32rpx" style="color:#4caf50;margin-right:10rpx;" /><text class="checkout-label">退住时间：</text>{{detail.checkoutTime}}</view>
+      <view class="checkout-detail-row"><t-icon name="list" size="32rpx" style="color:#4caf50;margin-right:10rpx;" /><text class="checkout-label">退住类型：</text>{{detail.checkoutTypeText}}</view>
+      <view class="checkout-detail-row"><t-icon name="edit" size="32rpx" style="color:#4caf50;margin-right:10rpx;" /><text class="checkout-label">退住原因：</text>{{detail.checkoutReason}}</view>
+      <view class="checkout-detail-row">
+        <t-icon name="check-circle" size="32rpx" style="color:#4caf50;margin-right:10rpx;" />
+        <text class="checkout-label">审批状态：</text>
+        <text class="status-text" style="color:{{detail.status === 1 ? '#4caf50' : (detail.status === 2 ? '#ff5252' : '#999')}}">{{detail.statusText}}</text>
+      </view>
+      <view class="checkout-detail-row"><t-icon name="info-circle" size="32rpx" style="color:#4caf50;margin-right:10rpx;" /><text class="checkout-label">审核理由：</text>{{detail.checkReason || '-'}}</view>
+      <view class="checkout-detail-row"><t-icon name="calendar" size="32rpx" style="color:#4caf50;margin-right:10rpx;" /><text class="checkout-label">审核时间：</text>{{detail.checkTime || '-'}}</view>
+      <view class="out-detail-btn-row">
+        <t-button class="out-detail-close" bindtap="onCloseDetail">关闭</t-button>
+        <t-button wx:if="{{detail.status === 0}}" class="out-detail-cancel" theme="danger" bindtap="onCancelRecord">撤销</t-button>
+      </view>
+    </view>
+  </view>
+</view> 

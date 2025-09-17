@@ -1,0 +1,35 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <text class="header-title">护理记录</text>
+    <view class="header-capsule"></view>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<view class="record-page">
+  <view class="record-header">
+    <t-icon name="chevron-left" class="back-btn" bindtap="onBack" />
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="record-date-picker record-date-large">{{date || '全部日期'}}</view>
+    </picker>
+    <!-- 查询按钮已移除 -->
+    <t-button class="record-reset-btn" size="small" bindtap="onReset">重置</t-button>
+  </view>
+  <block wx:if="{{records.length > 0}}">
+    <view class="record-list">
+      <block wx:for="{{records}}" wx:key="id">
+        <view class="record-card color{{index % 5}}">
+          <view class="record-row"><text class="record-label">时间：</text>{{item.time}}</view>
+          <view class="record-row"><text class="record-label">护理项目：</text>{{item.projectName}}</view>
+          <view class="record-row"><text class="record-label">护理内容：</text>{{item.info}}</view>
+          <view class="record-row"><text class="record-label">护工：</text>{{item.careStaff}}</view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="record-empty-warning">
+      <t-icon name="error-circle-filled" size="48rpx" style="color:#faad14;margin-bottom:12rpx;" />
+      <text class="record-empty-text">暂无护理记录</text>
+    </view>
+  </block>
+</view> 

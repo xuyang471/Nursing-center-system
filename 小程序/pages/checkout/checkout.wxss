@@ -1,0 +1,208 @@
+/* 顶部bar同风格 */
+.header-gradient {
+  width: 100vw;
+  height: 220rpx;
+  background: linear-gradient(120deg, #3bb7fa 0%, #4fd7c8 100%);
+  position: relative;
+  z-index: 1;
+}
+.header-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  height: 120rpx;
+  border-radius: 5rpx;
+  padding-top: 100rpx;
+}
+.header-title {
+  flex: 1;
+  margin-left: 24rpx;
+  font-size: 44rpx;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+.header-capsule {
+  width: 80rpx;
+  height: 48rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.25);
+  margin-left: 16rpx;
+}
+.header-bottom-radius {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -48rpx;
+  width: 100vw;
+  height: 48rpx;
+  background: #fff;
+  border-top-left-radius: 48rpx;
+  border-top-right-radius: 48rpx;
+  z-index: 2;
+}
+.checkout-page {
+  background: #f7faff;
+  height: 80vh;
+  padding: 0 0 40rpx 0;
+  overflow: auto;
+}
+.checkout-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32rpx 32rpx 0 32rpx;
+  gap: 18rpx;
+  margin-top: 10rpx;
+}
+.checkout-date-picker {
+  background: #fff;
+  border-radius: 20rpx;
+  font-size: 32rpx;
+  padding: 0 32rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.checkout-date-large {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1976d2;
+  padding: 0 36rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+}
+.checkout-reset-btn {
+  background: #f5f5f5;
+  color: #1976d2;
+  border-radius: 18rpx;
+  font-weight: bold;
+  font-size: 32rpx;
+  padding: 0 24rpx;
+}
+.checkout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  padding: 0 32rpx;
+  margin-top: 24rpx;
+  overflow: auto;
+  height: 80vh;
+}
+.checkout-card {
+  border-radius: 32rpx;
+  font-size: 36rpx;
+  padding: 36rpx 36rpx 32rpx 36rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+.color0,
+.color1,
+.color2,
+.color3,
+.color4 {
+  background: linear-gradient(120deg, #e8f5e9 0%, #f1f8e9 100%);
+}
+.checkout-row {
+  font-size: 36rpx;
+  color: #222;
+  margin-bottom: 18rpx;
+  display: flex;
+  align-items: center;
+}
+.checkout-label {
+  color: #4caf50;
+  font-weight: bold;
+  margin-right: 12rpx;
+}
+.checkout-row t-icon {
+  margin-right: 8rpx;
+}
+.checkout-empty-warning {
+  text-align: center;
+  color: #faad14;
+  font-size: 36rpx;
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fffbe6;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(255, 214, 102, 0.08);
+}
+.checkout-empty-text {
+  color: #faad14;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.checkout-detail-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.checkout-detail-modal {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 56rpx 40rpx 40rpx 40rpx;
+  width: 80vw;
+  box-shadow: 0 8rpx 32rpx rgba(25, 118, 210, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.checkout-detail-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1976d2;
+  margin-bottom: 40rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+.checkout-detail-row {
+  font-size: 36rpx;
+  color: #222;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+}
+.checkout-detail-close {
+  background: linear-gradient(90deg, #ffd54f 0%, #ffb300 100%);
+  color: #222;
+  border-radius: 20rpx;
+  font-size: 36rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(255, 214, 79, 0.12);
+  margin-top: 24rpx;
+}
+.back-btn {
+  font-size: 64rpx;
+  color: #1976d2;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+/* 详情弹窗按钮同排样式 */
+.out-detail-btn-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}

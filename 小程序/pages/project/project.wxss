@@ -1,0 +1,333 @@
+.project-page {
+  height: 80vh;
+  overflow-y: auto;
+  background: #f7faff;
+  padding: 0 0 40rpx 0;
+}
+.project-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32rpx 32rpx 0 32rpx;
+}
+.project-search {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 64rpx;
+  border-radius: 32rpx;
+  border: none;
+  background: #fff;
+  font-size: 32rpx;
+  padding: 0 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 10rpx;
+}
+.no-level-tip {
+  margin: 80rpx 32rpx 0 32rpx;
+  background: #fffbe6;
+  color: #faad14;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  font-size: 32rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(255, 214, 102, 0.08);
+}
+.project-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  padding: 0 32rpx;
+}
+.project-card {
+  background: #f7faff;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+  padding: 36rpx 36rpx 32rpx 36rpx;
+  margin-bottom: 0;
+  position: relative;
+  border: 2rpx solid #e0e0e0;
+}
+.project-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.project-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #222 !important;
+}
+.project-money {
+  font-size: 32rpx;
+  color: #222 !important;
+  font-weight: 500;
+}
+.project-cycle {
+  font-size: 26rpx;
+  color: #222 !important;
+  margin: 18rpx 0 0 0;
+}
+.project-meta {
+  font-size: 28rpx;
+  color: #222 !important;
+  margin: 18rpx 0 0 0;
+  justify-content: flex-start;
+  gap: 48rpx;
+}
+.project-row.project-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.meta-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+}
+.renew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 20rpx;
+  line-height: 1;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  background: #1976d2;
+  color: #fff !important;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(25, 118, 210, 0.08);
+  min-width: 80rpx;
+}
+
+.project-row.project-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+.project-status,
+.renew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 20rpx;
+  line-height: 1;
+  padding: 0 18rpx;
+  box-sizing: border-box;
+}
+.project-status {
+  margin-right: 0;
+}
+.status-normal {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+.status-expired {
+  background: #fffbe6;
+  color: #faad14;
+}
+.renew-btn {
+  background: #ffd54f;
+  color: #222 !important;
+  font-weight: bold;
+}
+.header-gradient {
+  width: 100vw;
+  height: 220rpx;
+  background: linear-gradient(120deg, #3bb7fa 0%, #4fd7c8 100%);
+  position: relative;
+  z-index: 1;
+}
+.header-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  height: 120rpx;
+  border-radius: 5rpx;
+  padding-top: 100rpx;
+}
+.header-title {
+  flex: 1;
+  margin-left: 24rpx;
+  font-size: 44rpx;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+.header-capsule {
+  width: 80rpx;
+  height: 48rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.25);
+  margin-left: 16rpx;
+}
+.header-bottom-radius {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -48rpx;
+  width: 100vw;
+  height: 48rpx;
+  background: #fff;
+  border-top-left-radius: 48rpx;
+  border-top-right-radius: 48rpx;
+  z-index: 2;
+}
+.back-btn {
+  font-size: 64rpx;
+  color: #1976d2;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+.project-name,
+.project-money,
+.project-cycle,
+.project-meta,
+.renew-btn {
+  color: #222 !important;
+  font-weight: bold;
+}
+.project-highlight {
+  color: #1976d2;
+  font-weight: bold;
+  display: inline;
+  font-size: inherit;
+  vertical-align: baseline;
+}
+.cycle-nowrap {
+  white-space: nowrap;
+  display: block;
+  width: 100%;
+}
+
+.renew-modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.renew-modal {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 56rpx 40rpx 40rpx 40rpx;
+  width: 86vw;
+  box-shadow: 0 8rpx 32rpx rgba(25, 118, 210, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.renew-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #1976d2;
+  margin-bottom: 40rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+.renew-row {
+  font-size: 36rpx;
+  color: #222;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.renew-value {
+  font-size: 36rpx;
+  color: #1976d2;
+  font-weight: bold;
+  margin-left: 18rpx;
+}
+.renew-input {
+  border: 2rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  padding: 12rpx 24rpx;
+  margin-left: 18rpx;
+  font-size: 36rpx;
+  width: 220rpx;
+  background: #f7faff;
+}
+.renew-input-tip {
+  font-size: 32rpx;
+  color: #888;
+  margin-left: 8rpx;
+}
+.renew-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 36rpx;
+  gap: 32rpx;
+}
+.renew-cancel {
+  background: #f5f5f5;
+  color: #888;
+  border-radius: 20rpx;
+  font-size: 36rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  font-weight: bold;
+  border: none;
+}
+.renew-confirm {
+  background: linear-gradient(90deg, #ffd54f 0%, #ffb300 100%);
+  color: #222;
+  border-radius: 20rpx;
+  font-size: 36rpx;
+  padding: 0 48rpx;
+  height: 72rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(255, 214, 79, 0.12);
+}
+.renew-picker {
+  background: #f7faff;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 16rpx;
+  padding: 12rpx 24rpx;
+  font-size: 36rpx;
+  width: 220rpx;
+  margin-left: 18rpx;
+  color: #1976d2;
+}
+.renew-total-row {
+  margin-top: 12rpx;
+  margin-bottom: 32rpx;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #222;
+  align-items: center;
+}
+.renew-total {
+  color: #d32f2f;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-left: 18rpx;
+  letter-spacing: 2rpx;
+}
+.renew-stepper {
+  margin-left: 18rpx;
+  width: 220rpx;
+  --td-stepper-input-font-size: 36rpx;
+  --td-stepper-button-size: 56rpx;
+  --td-stepper-input-height: 56rpx;
+}

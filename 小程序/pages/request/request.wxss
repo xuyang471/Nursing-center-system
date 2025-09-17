@@ -1,0 +1,256 @@
+.header-gradient {
+  width: 100vw;
+  height: 220rpx;
+  background: linear-gradient(120deg, #ffe0b2 0%, #fff3e0 100%);
+  position: relative;
+  z-index: 1;
+}
+.header-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 32rpx;
+  height: 120rpx;
+  border-radius: 5rpx;
+  padding-top: 100rpx;
+  background: transparent;
+}
+.header-title {
+  flex: none;
+  margin-left: 24rpx;
+  font-size: 44rpx;
+  font-weight: 900;
+  color: #ff9800;
+  letter-spacing: 2rpx;
+  text-align: left;
+}
+.back-btn {
+  font-size: 64rpx;
+  color: #ff9800;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+.header-capsule {
+  width: 80rpx;
+  height: 48rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.25);
+  margin-left: 16rpx;
+}
+.header-bottom-radius {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -48rpx;
+  width: 100vw;
+  height: 48rpx;
+  background: #fff;
+  border-top-left-radius: 48rpx;
+  border-top-right-radius: 48rpx;
+  z-index: 2;
+}
+.request-scroll {
+  height: 78vh;
+  overflow-y: auto;
+  padding: 0 0 40rpx 0;
+  background: transparent;
+}
+.request-switch-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24rpx;
+  margin: 48rpx 0 32rpx 32rpx;
+}
+.switch-btn {
+  font-size: 32rpx;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  height: 64rpx;
+  font-weight: bold;
+  background: #fff8e1;
+  color: #ff9800;
+  border: 2rpx solid #ffe0b2;
+  margin: 0 8rpx;
+  min-width: 120rpx;
+  width: 180rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.switch-btn-active {
+  background: linear-gradient(90deg, #ffd180 0%, #ffe0b2 100%);
+  color: #fff;
+  border: 2rpx solid #ffb74d;
+}
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 0 32rpx;
+  background: transparent;
+  width: 620rpx;
+}
+.form-label {
+  font-size: 32rpx;
+  color: #ff9800;
+  font-weight: bold;
+  margin-left: 8rpx;
+  margin-right:10rpx
+  width: 220rpx;
+}
+.form-icon {
+  font-size: 36rpx;
+  color: #ff9800;
+  margin-right: 6rpx;
+}
+
+.form-textarea-narrow {
+  width: 70vw;
+  min-height: 80rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  padding: 16rpx;
+  border: 2rpx solid #ffe0b2;
+  margin-left: 12rpx;
+}
+.form-textarea-narrower {
+  width: 60vw;
+  min-height: 80rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  padding: 16rpx;
+  border: 2rpx solid #ffe0b2;
+  margin-left: 12rpx;
+}
+.form-picker-short {
+  flex: 1;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  padding: 0 16rpx;
+  height: 56rpx;
+  border: 2rpx solid #ffe0b2;
+  margin-left: 12rpx;
+  min-width: 180rpx;
+  max-width: 320rpx;
+  width: 60vw;
+  display: flex;
+  align-items: center;
+}
+.submit-btn {
+  width: 86vw;
+  min-width: 320rpx;
+  max-width: 600rpx;
+  margin: 40rpx auto 0 auto;
+  font-size: 36rpx;
+  border-radius: 28rpx;
+  height: 80rpx;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ffd180 0%, #ffe0b2 100%);
+  color: #fff;
+  border: none;
+  display: block;
+}
+/* 表单整体布局 */
+.form-row-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 32rpx;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 32rpx;
+}
+.form-label-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.form-label-block {
+  font-size: 32rpx;
+  color: #ff9800;
+  font-weight: bold;
+  margin-left: 8rpx;
+  margin-bottom: 0;
+}
+.form-icon {
+  font-size: 36rpx;
+  color: #ff9800;
+  margin-right: 6rpx;
+}
+/* 统一输入框、picker、textarea样式 */
+.form-input-wide {
+  width: 86vw;
+  height: 90rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  border: 2rpx solid #ffe0b2;
+  box-sizing: border-box;
+  padding: 0 24rpx;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+/* 修复 t-textarea 输入框高度和样式 */
+.form-textarea-wide {
+  height: 240rpx;
+  font-size: 32rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  border: 2rpx solid #ffe0b2;
+  box-sizing: border-box;
+  padding: 16rpx 24rpx;
+  line-height: 1.5;
+  resize: none;
+  width: 86vw;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+/* placeholder 居中 */
+.form-input-wide::placeholder,
+.form-picker-wide::placeholder,
+.form-textarea-wide::placeholder {
+  text-align: center;
+  color: #bbb;
+  font-size: 32rpx;
+}
+/* 兼容 tdesign 组件 placeholder 居中 */
+.t-input__input,
+.t-textarea__input {
+  text-align: center;
+}
+/* 修复 tdesign 时间选择器弹窗内容区高度问题 */
+.t-date-time-picker__body {
+  min-height: 400rpx !important;
+}
+/* 详情弹窗按钮同排样式 */
+.out-detail-btn-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}
+
+.t-tab-bar {
+  font-size: 48rpx !important;
+}
+.t-tab-bar-item__icon,
+.t-tab-bar-item__image {
+  width: 56rpx !important;
+  height: 56rpx !important;
+  font-size: 56rpx !important;
+}
+.t-tab-bar-item__text {
+  font-size: 32rpx !important;
+  font-weight: bold;
+  margin-top: 8rpx;
+}

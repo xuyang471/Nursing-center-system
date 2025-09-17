@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP功能测试</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      .test-section {
+        margin-bottom: 30px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .test-section h3 {
+        color: #333;
+        margin-top: 0;
+      }
+      button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      .result {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        padding: 15px;
+        margin-top: 10px;
+        white-space: pre-wrap;
+        font-family: monospace;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .error {
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        color: #721c24;
+      }
+      .success {
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        color: #155724;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      .chat-input {
+        display: flex;
+        gap: 10px;
+      }
+      .chat-input input {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>MCP功能测试页面</h1>
+
+    <div class="container">
+      <div class="test-section">
+        <h3>1. 测试可用工具</h3>
+        <button onclick="testTools()">获取所有可用工具</button>
+        <div id="toolsResult" class="result"></div>
+      </div>
+
+      <div class="test-section">
+        <h3>2. 测试数据库工具</h3>
+        <button onclick="testDatabase()">测试数据库工具</button>
+        <div id="databaseResult" class="result"></div>
+      </div>
+
+      <div class="test-section">
+        <h3>3. 测试护理分析工具</h3>
+        <button onclick="testNursing()">测试护理分析工具</button>
+        <div id="nursingResult" class="result"></div>
+      </div>
+
+      <div class="test-section">
+        <h3>4. 测试AI聊天集成</h3>
+        <div class="chat-input">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="输入测试消息，如：分析床位使用率"
+          />
+          <button onclick="testChat()">发送</button>
+        </div>
+        <div id="chatResult" class="result"></div>
+      </div>
+
+      <div class="test-section">
+        <h3>5. 直接API测试</h3>
+        <input
+          type="text"
+          id="apiInput"
+          placeholder="输入SQL查询，如：SELECT * FROM user LIMIT 5"
+        />
+        <button onclick="testAPI()">执行SQL查询</button>
+        <div id="apiResult" class="result"></div>
+      </div>
+    </div>
+
+    <script>
+      const BASE_URL = "http://localhost:9000";
+
+      async function makeRequest(url, options = {}) {
+        try {
+          const response = await fetch(url, {
+            ...options,
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.includes("application/json")) {
+            return await response.json();
+          } else {
+            return await response.text();
+          }
+        } catch (error) {
+          throw new Error(`请求失败: ${error.message}`);
+        }
+      }
+
+      async function testTools() {
+        const resultDiv = document.getElementById("toolsResult");
+        resultDiv.textContent = "正在获取工具列表...";
+        resultDiv.className = "result";
+
+        try {
+          const result = await makeRequest(`${BASE_URL}/api/mcp/test/tools`);
+          resultDiv.textContent = JSON.stringify(result, null, 2);
+          resultDiv.className = "result success";
+        } catch (error) {
+          resultDiv.textContent = error.message;
+          resultDiv.className = "result error";
+        }
+      }
+
+      async function testDatabase() {
+        const resultDiv = document.getElementById("databaseResult");
+        resultDiv.textContent = "正在测试数据库工具...";
+        resultDiv.className = "result";
+
+        try {
+          const result = await makeRequest(`${BASE_URL}/api/mcp/test/database`);
+          resultDiv.textContent = JSON.stringify(result, null, 2);
+          resultDiv.className = "result success";
+        } catch (error) {
+          resultDiv.textContent = error.message;
+          resultDiv.className = "result error";
+        }
+      }
+
+      async function testNursing() {
+        const resultDiv = document.getElementById("nursingResult");
+        resultDiv.textContent = "正在测试护理分析工具...";
+        resultDiv.className = "result";
+
+        try {
+          const result = await makeRequest(`${BASE_URL}/api/mcp/test/nursing`);
+          resultDiv.textContent = JSON.stringify(result, null, 2);
+          resultDiv.className = "result success";
+        } catch (error) {
+          resultDiv.textContent = error.message;
+          resultDiv.className = "result error";
+        }
+      }
+
+      async function testChat() {
+        const input = document.getElementById("chatInput").value.trim();
+        if (!input) {
+          alert("请输入测试消息");
+          return;
+        }
+
+        const resultDiv = document.getElementById("chatResult");
+        resultDiv.textContent = "正在发送消息...";
+        resultDiv.className = "result";
+
+        try {
+          const result = await makeRequest(`${BASE_URL}/api/mcp/test/chat`, {
+            method: "POST",
+            // 只保留Content-Type头
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: `message=${encodeURIComponent(input)}`,
+          });
+          resultDiv.textContent = result;
+          resultDiv.className = "result success";
+        } catch (error) {
+          resultDiv.textContent = error.message;
+          resultDiv.className = "result error";
+        }
+      }
+
+      async function testAPI() {
+        const sql = document.getElementById("apiInput").value.trim();
+        if (!sql) {
+          alert("请输入SQL查询");
+          return;
+        }
+
+        const resultDiv = document.getElementById("apiResult");
+        resultDiv.textContent = "正在执行SQL查询...";
+        resultDiv.className = "result";
+
+        try {
+          const result = await makeRequest(
+            `${BASE_URL}/api/mcp/database/query?sql=${encodeURIComponent(sql)}`,
+            {
+              method: "POST",
+            }
+          );
+          resultDiv.textContent = result;
+          resultDiv.className = "result success";
+        } catch (error) {
+          resultDiv.textContent = error.message;
+          resultDiv.className = "result error";
+        }
+      }
+
+      // 页面加载时自动测试工具列表
+      window.onload = function () {
+        testTools();
+      };
+    </script>
+  </body>
+</html>

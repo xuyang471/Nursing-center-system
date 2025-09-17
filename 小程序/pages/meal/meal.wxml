@@ -1,0 +1,49 @@
+<view class="header-gradient">
+  <view class="header-bar">
+    <t-icon name="chevron-left" class="back-btn" bindtap="onBack" />
+    <text class="header-title">今日膳食</text>
+  </view>
+  <view class="header-bottom-radius"></view>
+</view>
+<view class="meal-page">
+  <view class="meal-main">
+    <view class="meal-sidebar">
+      <view class="meal-tab {{currentType === item.type ? 'meal-tab-active' : ''}}" wx:for="{{mealTypes}}" wx:key="type" bindtap="onMealTypeChange" data-type="{{item.type}}">
+        {{item.label}}
+      </view>
+    </view>
+    <scroll-view class="meal-content" scroll-y style="height:80vh;">
+      <view wx:if="{{meals.length === 0}}" class="meal-empty">暂无膳食</view>
+      <view wx:for="{{meals}}" wx:key="mealId" class="meal-card" bindtap="onMealTap" data-meal="{{item}}">
+        <image wx:if="{{item.image}}" class="meal-img" src="http://localhost:9000/upload/{{item.imameal/imageit ? item.image.split('/').pop() : item.image}}" mode="aspectFill" />
+        <view class="meal-info">
+          <view class="meal-name">{{item.mealName}}</view>
+          <view class="meal-price">￥{{item.price}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  <view wx:if="{{showDialog}}" class="custom-dialog-mask">
+    <view class="custom-dialog">
+      <view class="custom-dialog-title">膳食下单</view>
+      <view class="dialog-meal-info">
+        <image wx:if="{{selectedMeal && selectedMeal.image}}" class="dialog-meal-img" src="http://localhost:9000/upload/{{selectedMeal.image}}" mode="aspectFill" />
+        <view class="dialog-meal-texts">
+          <text class="dialog-meal-name">{{selectedMeal && selectedMeal.mealName}}</text>
+          <text class="dialog-meal-price">￥{{selectedMeal && selectedMeal.price}}</text>
+        </view>
+      </view>
+      <textarea class="custom-dialog-textarea" value="{{remark}}" placeholder="请输入口味/备注" bindinput="onRemarkChange" />
+      <view class="dialog-btn-row">
+        <button class="dialog-cancel" bindtap="onDialogCancel">取消</button>
+        <button class="dialog-confirm" bindtap="onDialogConfirm">确定</button>
+      </view>
+    </view>
+  </view>
+</view>
+<t-tab-bar value="{{value}}" fixed bindchange="onTabChange">
+  <t-tab-bar-item value="home" icon="home">首页</t-tab-bar-item>
+  <t-tab-bar-item value="meal" icon="/image/shanshi.png" bindtap="navigateToMeal">膳食</t-tab-bar-item>
+  <t-tab-bar-item value="report" icon="edit">报批</t-tab-bar-item>
+  <t-tab-bar-item value="mine" icon="user">我的</t-tab-bar-item>
+</t-tab-bar> 

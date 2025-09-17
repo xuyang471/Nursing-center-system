@@ -1,0 +1,153 @@
+package com.neusoft.mainservice.controller;
+
+import com.neusoft.mainservice.po.OutRecord;
+import com.neusoft.mainservice.po.PageResponseBean;
+import com.neusoft.mainservice.po.ResponseBean;
+import com.neusoft.mainservice.service.OutRecordService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.*;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+
+
+@RestController
+@RequestMapping("/outrecord")
+public class OutRecordController {
+
+    @Autowired
+    private OutRecordService outRecordService;
+
+
+ // Controller 层
+    @GetMapping("/page")
+    public PageResponseBean<List<OutRecord>> pageOutRecordsByStatus(
+            @RequestParam("current") Long current,
+            @RequestParam("pageSize") Long pageSize,
+            @RequestParam("status") Integer status,
+            @RequestParam(value = "name", required = false) String name) {
+        return outRecordService.pageOutRecordsByStatus(current, pageSize, status, name);
+    }
+    
+    @GetMapping("/okpage")
+    public PageResponseBean<List<OutRecord>> pageOutRecordsByOKStatus(
+            @RequestParam("current") Long current,
+            @RequestParam("pageSize") Long pageSize,
+            @RequestParam(value = "name", required = false) String name) {
+        return outRecordService.pageOutRecordsByOKStatus(current, pageSize, name);
+    }
+
+    /**
+     * 通过客户姓名模糊查询外出记录
+     * @param name 客户姓名
+     * @return 包含符合条件的外出记录列表的 ResponseBean
+     */
+    @GetMapping("/searchByName/{name}")
+    public ResponseBean<List<OutRecord>> searchOutRecordsByName(@PathVariable("name") String name) {
+        List<OutRecord> outRecords = outRecordService.searchOutRecordsByName(name);
+        return new ResponseBean<>(outRecords);
+    }
+
+    /**
+     * 添加外出记录
+     * @param outRecord 外出记录对象
+     * @return 添加结果的 ResponseBean
+     */
+    @PostMapping("/add")
+    public ResponseBean<Boolean> addOutRecord(@RequestBody Map<String, Object> map) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        OutRecord record = new OutRecord();
+        try {
+            if(map.get("outTime") != null) {
+                record.setOutTime(sdf.parse(map.get("outTime").toString()));
+            }
+            if(map.get("planTime") != null) {
+                record.setPlanTime(sdf.parse(map.get("planTime").toString()));
+            }
+        } catch (Exception e) {
+            return new ResponseBean<>(500, "时间格式错误");
+        }
+        if(map.get("customerId") != null) record.setCustomerId(Integer.parseInt(map.get("customerId").toString()));
+        if(map.get("userId") != null) record.setUserId(Integer.parseInt(map.get("userId").toString()));
+        if(map.get("outReason") != null) record.setOutReason(map.get("outReason").toString());
+        if(map.get("people") != null) record.setPeople(map.get("people").toString());
+        if(map.get("relationship") != null) record.setRelationship(map.get("relationship").toString());
+        if(map.get("tel") != null) record.setTel(map.get("tel").toString());
+        if(map.get("status") != null) record.setStatus(Integer.parseInt(map.get("status").toString()));
+        boolean result = outRecordService.addOutRecord(record);
+        return new ResponseBean<>(result);
+    }
+
+    /**
+     * 更新外出记录
+     * @param outRecord 更新后的外出记录对象
+     * @return 更新结果的 ResponseBean
+     */
+    @PostMapping("/update")
+    public ResponseBean<Boolean> updateOutRecord(@RequestBody OutRecord outRecord) {
+        boolean result =  outRecordService.updateOutRecordStatus(
+                outRecord.getOutId(),
+                outRecord.getStatus(),
+                outRecord.getCheckReason(),
+                outRecord.getCheckTime());
+        return new ResponseBean<>(result);
+    }
+
+    /**
+     * 根据客户 ID 查询外出记录
+     * @param customerId 客户的唯一标识符
+     * @return 包含符合条件的外出记录列表的 ResponseBean
+     */
+    @GetMapping("/customer/{customerId}")
+    public ResponseBean<List<OutRecord>> getOutRecordsByCustomerId(@PathVariable("customerId") Integer customerId) {
+        List<OutRecord> outRecords = outRecordService.getOutRecordsByCustomerId(customerId);
+        return new ResponseBean<>(outRecords);
+    }
+
+    /**
+     * 根据 ID 逻辑删除外出记录
+     * @param id 外出记录的唯一标识符
+     * @return 删除结果的 ResponseBean
+     */
+    @PostMapping("/delete")
+    public ResponseBean<Boolean> deleteOutRecord(@RequestParam("outId") Integer outId) {
+        boolean result = outRecordService.deleteOutRecord(outId);
+        return new ResponseBean<>(result);
+    }
+    
+    @GetMapping("/customerpage")
+    public PageResponseBean<List<OutRecord>> pageCustomers(
+            @RequestParam("current") Long current,
+            @RequestParam("pageSize") Long pageSize,
+            @RequestParam("customerId") Integer customerId,
+            @RequestParam(value = "userId", required = false) Integer userId,
+            @RequestParam(value = "startTime", required = false) @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")Date startTime) {
+        return outRecordService.pageCustomers(current, pageSize, customerId, userId, startTime);
+    }
+    /**
+     * 更新回院时间
+     *
+     * @param outId  外出记录 ID
+     * @param inTime 回院时间
+     * @return 更新结果
+     */
+    @PostMapping("/updateInTime")
+    public PageResponseBean<String> updateInTime(@RequestParam("outId") Integer outId, @RequestParam("inTime") String inTime) {
+    	System.out.println(outId);
+    	System.out.println(inTime);
+        boolean result = outRecordService.updateInTime(outId, inTime);
+        PageResponseBean<String> responseBean = new PageResponseBean<>();
+        if (result) {
+            responseBean.setStates(200);
+            responseBean.setData("时间更新成功");
+        } else {
+            responseBean.setStates(500);
+            responseBean.setMsg("时间更新失败");
+        }
+        return responseBean;
+    }
+}
